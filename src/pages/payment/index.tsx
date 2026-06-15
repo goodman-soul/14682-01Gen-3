@@ -100,6 +100,7 @@ const PaymentPage: React.FC = () => {
               return (
                 <Card
                   key={p.id}
+                  onClick={() => togglePending(p.id)}
                   className={`!p-6 !flex !items-start !gap-5 ${isSelected ? '!ring-4' : ''}`}
                   style={{
                     // @ts-ignore
@@ -107,10 +108,9 @@ const PaymentPage: React.FC = () => {
                     backgroundColor: isSelected ? `${campus.brandColor}04` : undefined,
                   } as React.CSSProperties}
                 >
-                  <button
-                    onClick={() => togglePending(p.id)}
-                    className="mt-1"
-                    aria-label={isSelected ? '取消选择' : '选择'}
+                  <div
+                    className="mt-1 pointer-events-none"
+                    aria-hidden="true"
                   >
                     <div
                       className={`w-8 h-8 rounded-lg flex items-center justify-center border-3 transition-all ${
@@ -120,7 +120,7 @@ const PaymentPage: React.FC = () => {
                     >
                       {isSelected && <Check size={20} />}
                     </div>
-                  </button>
+                  </div>
 
                   <div
                     className="w-20 h-20 rounded-2xl flex items-center justify-center text-4xl flex-shrink-0"

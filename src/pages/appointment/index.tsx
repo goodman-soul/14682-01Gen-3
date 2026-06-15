@@ -43,8 +43,8 @@ const AppointmentPage: React.FC = () => {
   const getStep = (): Step => {
     if (selectedSlotId) return 'slot';
     if (selectedDate) return 'schedule';
-    if (selectedDoctorId) return 'doctor';
-    if (selectedDeptId) return 'department';
+    if (selectedDoctorId) return 'schedule';
+    if (selectedDeptId) return 'doctor';
     return 'department';
   };
 
